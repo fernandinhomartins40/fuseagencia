@@ -23,7 +23,16 @@ env:
   PUBLIC_URL: https://fuseagencia.com.br
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Teste da volta automática do deploy
+        run: bash .github/scripts/testes/deploy.test.sh
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
